@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Activity,
   BarChart3,
@@ -6,10 +6,13 @@ import {
   Brain,
   Dumbbell,
   Home,
+  LogOut,
   Target,
   Trophy,
   User,
 } from 'lucide-react'
+
+import { supabase } from '../../lib/supabase'
 
 const navigation = [
   { name: 'Home', path: '/home', icon: Home },
@@ -22,6 +25,23 @@ const navigation = [
 ]
 
 export default function AppLayout() {
+  const navigate = useNavigate()
+
+  async function handleLogout() {
+    console.log('Logout button clicked')
+
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      console.error('Logout failed:', error)
+      return
+    }
+
+    console.log('Logout successful')
+
+    navigate('/login', { replace: true })
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -49,26 +69,44 @@ export default function AppLayout() {
           ))}
         </nav>
 
-        <NavLink
-          to="/profile"
-          className={({ isActive }) =>
-            `nav-item profile-link ${isActive ? 'active' : ''}`
-          }
-        >
-          <User size={19} />
-          <span>Profile</span>
-        </NavLink>
+        <div className="sidebar-bottom">
+          <NavLink
+            to="/profile"
+            className={({ isActive }) =>
+              `nav-item ${isActive ? 'active' : ''}`
+            }
+          >
+            <User size={19} />
+            <span>Profile</span>
+          </NavLink>
+
+          <button
+            type="button"
+            className="nav-item logout-button"
+            onClick={handleLogout}
+          >
+            <LogOut size={19} />
+            <span>Log Out</span>
+          </button>
+        </div>
       </aside>
 
       <div className="main-area">
         <header className="topbar">
           <div>
-            <span className="topbar-label">SHOTDNA PERFORMANCE</span>
+            <span className="topbar-label">
+              SHOTDNA PERFORMANCE
+            </span>
+
             <p>Good afternoon, Mukh</p>
           </div>
 
           <div className="topbar-actions">
-            <button aria-label="Notifications" className="icon-button">
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="icon-button"
+            >
               <Bell size={20} />
             </button>
 

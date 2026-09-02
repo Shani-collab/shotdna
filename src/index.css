@@ -1124,3 +1124,26 @@ a:focus-visible {
     font-size: 30px;
   }
 }
+/* ==========================================
+   SIDEBAR ACCOUNT ACTIONS
+========================================== */
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.logout-button {
+  width: 100%;
+  border: none;
+  text-align: left;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.logout-button:hover {
+  color: var(--danger);
+  background: rgba(239, 115, 115, 0.07);
+}
