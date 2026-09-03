@@ -1,0 +1,230 @@
+.optimizing-page {
+    width: 100%;
+  
+    min-height: 100vh;
+    min-height: 100dvh;
+  
+    padding:
+      30px
+      16px
+      calc(
+        40px +
+        env(
+          safe-area-inset-bottom
+        )
+      );
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    background:
+      radial-gradient(
+        circle at 50% 20%,
+        var(--accent-soft),
+        transparent 38%
+      ),
+      var(--bg);
+  
+    color:
+      var(--text);
+  }
+  
+  .optimizing-shell {
+    width:
+      min(
+        620px,
+        100%
+      );
+  
+    text-align: center;
+  }
+  
+  .optimizing-logo {
+    width: 56px;
+    height: 56px;
+  
+    margin:
+      0
+      auto
+      24px;
+  
+    display: grid;
+    place-items: center;
+  
+    border:
+      1px solid
+      var(--accent-border);
+  
+    border-radius: 16px;
+  
+    background:
+      var(--accent-soft);
+  
+    color:
+      var(--accent);
+  
+    font-size: 23px;
+    font-weight: 950;
+  }
+  
+  .optimizing-shell h1 {
+    margin:
+      10px
+      0
+      16px;
+  
+    font-size:
+      clamp(
+        36px,
+        10vw,
+        68px
+      );
+  
+    line-height: 0.88;
+  
+    letter-spacing:
+      -0.06em;
+  }
+  
+  .optimizing-description {
+    max-width: 520px;
+  
+    margin:
+      0
+      auto
+      32px;
+  
+    color:
+      var(--text-secondary);
+  
+    line-height: 1.65;
+  
+    font-size: 13px;
+  }
+  
+  .optimizing-progress {
+    width: 100%;
+    height: 7px;
+  
+    margin-bottom: 24px;
+  
+    overflow: hidden;
+  
+    border-radius: 999px;
+  
+    background:
+      var(--surface-2);
+  }
+  
+  .optimizing-progress-fill {
+    height: 100%;
+  
+    border-radius: inherit;
+  
+    background:
+      var(--accent);
+  
+    transition:
+      width 350ms ease;
+  }
+  
+  .optimizing-stage-list {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 8px;
+  
+    text-align: left;
+  }
+  
+  .optimizing-stage {
+    min-height: 52px;
+  
+    padding:
+      12px
+      14px;
+  
+    display: flex;
+    align-items: center;
+  
+    gap: 12px;
+  
+    border:
+      1px solid
+      var(--border);
+  
+    border-radius: 11px;
+  
+    background:
+      var(--surface);
+  
+    color:
+      var(--text-muted);
+  }
+  
+  .optimizing-stage span {
+    width: 18px;
+  
+    flex-shrink: 0;
+  
+    text-align: center;
+  }
+  
+  .optimizing-stage p {
+    margin: 0;
+  }
+  
+  .optimizing-stage.active {
+    border-color:
+      var(--accent-border);
+  
+    background:
+      var(--accent-soft);
+  
+    color:
+      var(--accent);
+  }
+  
+  .optimizing-stage.complete {
+    color:
+      var(--text-secondary);
+  }
+  
+  .optimizing-stage.complete span {
+    color:
+      var(--accent);
+  }
+  
+  .optimizing-error {
+    padding: 20px;
+  
+    border:
+      1px solid
+      rgba(
+        255,
+        90,
+        90,
+        0.35
+      );
+  
+    border-radius: 13px;
+  
+    background:
+      rgba(
+        255,
+        90,
+        90,
+        0.07
+      );
+  }
+  
+  .optimizing-error p {
+    margin:
+      0
+      0
+      18px;
+  
+    color:
+      #ff9494;
+  }

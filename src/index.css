@@ -1147,3 +1147,250 @@ a:focus-visible {
   color: var(--danger);
   background: rgba(239, 115, 115, 0.07);
 }
+/* ==========================================
+   PLAYER DNA ONBOARDING
+========================================== */
+
+.onboarding-page {
+  min-height: 100vh;
+
+  padding: 54px 20px;
+
+  display: flex;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% -5%,
+      rgba(199, 255, 69, 0.07),
+      transparent 32%
+    ),
+    var(--bg);
+}
+
+.onboarding-shell {
+  width: min(720px, 100%);
+}
+
+.onboarding-progress {
+  margin-bottom: 22px;
+}
+
+.onboarding-progress-header {
+  margin-bottom: 9px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
+
+.onboarding-progress-track {
+  width: 100%;
+  height: 4px;
+
+  overflow: hidden;
+
+  background: var(--surface-2);
+
+  border-radius: 999px;
+}
+
+.onboarding-progress-fill {
+  height: 100%;
+
+  background: var(--accent);
+
+  border-radius: inherit;
+}
+
+.onboarding-card {
+  padding: 38px;
+
+  border: 1px solid var(--border);
+  border-radius: 22px;
+
+  background: var(--surface);
+}
+
+.onboarding-card h1 {
+  margin: 9px 0 10px;
+
+  font-size: clamp(32px, 5vw, 46px);
+
+  font-weight: 850;
+
+  letter-spacing: -0.045em;
+}
+
+.onboarding-description {
+  max-width: 590px;
+
+  margin: 0 0 34px;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.onboarding-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+.onboarding-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.onboarding-field > label {
+  color: var(--text);
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.onboarding-field > small {
+  color: var(--text-muted);
+
+  font-size: 10px;
+}
+
+.onboarding-field input {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  outline: none;
+
+  background: #0b0e0b;
+
+  color: var(--text);
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.onboarding-field input:focus {
+  border-color: var(--accent-border);
+
+  box-shadow:
+    0 0 0 3px rgba(199, 255, 69, 0.06);
+}
+
+.username-input {
+  display: flex;
+  align-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #0b0e0b;
+
+  overflow: hidden;
+}
+
+.username-input span {
+  padding-left: 14px;
+
+  color: var(--text-muted);
+
+  font-weight: 700;
+}
+
+.username-input input {
+  border: none;
+
+  background: transparent;
+}
+
+.username-input:focus-within {
+  border-color: var(--accent-border);
+
+  box-shadow:
+    0 0 0 3px rgba(199, 255, 69, 0.06);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.choice-grid-3 {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.choice-button {
+  min-height: 48px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface-2);
+
+  color: var(--text-secondary);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.choice-button:hover {
+  border-color: var(--border-strong);
+
+  color: var(--text);
+}
+
+.choice-button.selected {
+  border-color: var(--accent-border);
+
+  background: var(--accent-soft);
+
+  color: var(--accent);
+}
+
+.onboarding-continue {
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .onboarding-page {
+    padding: 30px 15px;
+  }
+
+  .onboarding-card {
+    padding: 26px 20px;
+  }
+
+  .choice-grid,
+  .choice-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

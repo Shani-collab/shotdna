@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -26,18 +27,20 @@ const navigation = [
 
 export default function AppLayout() {
   const navigate = useNavigate()
+  const [loggingOut, setLoggingOut] = useState(false)
 
   async function handleLogout() {
-    console.log('Logout button clicked')
+    if (loggingOut) return
+
+    setLoggingOut(true)
 
     const { error } = await supabase.auth.signOut()
 
     if (error) {
       console.error('Logout failed:', error)
+      setLoggingOut(false)
       return
     }
-
-    console.log('Logout successful')
 
     navigate('/login', { replace: true })
   }
@@ -84,9 +87,10 @@ export default function AppLayout() {
             type="button"
             className="nav-item logout-button"
             onClick={handleLogout}
+            disabled={loggingOut}
           >
             <LogOut size={19} />
-            <span>Log Out</span>
+            <span>{loggingOut ? 'Logging Out...' : 'Log Out'}</span>
           </button>
         </div>
       </aside>
@@ -94,10 +98,7 @@ export default function AppLayout() {
       <div className="main-area">
         <header className="topbar">
           <div>
-            <span className="topbar-label">
-              SHOTDNA PERFORMANCE
-            </span>
-
+            <span className="topbar-label">SHOTDNA PERFORMANCE</span>
             <p>Good afternoon, Mukh</p>
           </div>
 
@@ -105,12 +106,31 @@ export default function AppLayout() {
             <button
               type="button"
               aria-label="Notifications"
+              title="Notifications"
               className="icon-button"
             >
               <Bell size={20} />
             </button>
 
-            <div className="avatar">MG</div>
+            <button
+              type="button"
+              aria-label="Log out"
+              title="Log Out"
+              className="icon-button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              <LogOut size={20} />
+            </button>
+
+            <NavLink
+              to="/profile"
+              aria-label="Open profile"
+              title="Profile"
+              style={{ textDecoration: 'none' }}
+            >
+              <div className="avatar">MG</div>
+            </NavLink>
           </div>
         </header>
 

@@ -1,0 +1,93 @@
+/* ==========================================
+   SHOTDNA GLOBAL INTERACTION THEME
+========================================== */
+
+.primary-button,
+.secondary-button,
+.choice-button,
+.toggle-row,
+.preference-choice,
+.preference-toggle,
+.preference-theme-choice,
+.preference-section-card,
+.theme-preset,
+.measurement-unit-button {
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 100ms ease;
+}
+
+/* Desktop / mouse hover */
+@media (hover: hover) {
+  .primary-button:hover {
+    background:
+      var(--button-hover) !important;
+
+    border-color:
+      var(--button-hover) !important;
+
+    color:
+      var(--button-hover-text) !important;
+
+    box-shadow:
+      0 0 22px
+      var(--button-hover-soft);
+  }
+
+  .secondary-button:hover,
+  .choice-button:hover,
+  .toggle-row:hover,
+  .preference-choice:hover,
+  .preference-toggle:hover,
+  .preference-theme-choice:hover,
+  .preference-section-card:hover,
+  .theme-preset:hover,
+  .measurement-unit-button:hover {
+    background:
+      var(--button-hover-soft) !important;
+
+    border-color:
+      var(--button-hover-border) !important;
+
+    color:
+      var(--button-hover) !important;
+  }
+}
+
+/* Mobile tap feedback */
+.primary-button:active {
+  background:
+    var(--button-hover) !important;
+
+  border-color:
+    var(--button-hover) !important;
+
+  color:
+    var(--button-hover-text) !important;
+
+  transform:
+    scale(0.98);
+}
+
+.secondary-button:active,
+.choice-button:active,
+.toggle-row:active,
+.preference-choice:active,
+.preference-toggle:active,
+.preference-theme-choice:active,
+.preference-section-card:active {
+  background:
+    var(--button-hover-soft) !important;
+
+  border-color:
+    var(--button-hover-border) !important;
+
+  color:
+    var(--button-hover) !important;
+
+  transform:
+    scale(0.985);
+}
